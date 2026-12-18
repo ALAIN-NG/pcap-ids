@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pcap-ids"
+dynamic = ["version"]
+description = "IDS réseau en Python : analyse de captures pcap avec Scapy, alertes reliées à MITRE ATT&CK"
+readme = "README.md"
+license = "GPL-2.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Alain Ngueudjang" }]
+requires-python = ">=3.11"
+dependencies = [
+    "scapy>=2.6",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff"]
+
+[project.scripts]
+pcap-ids = "pcapids.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ALAIN-NG/pcap-ids"
+
+[tool.setuptools.dynamic]
+version = { attr = "pcapids.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["pcapids"]

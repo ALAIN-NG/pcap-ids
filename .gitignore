@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Captures : seules les captures synthétiques et celles du lab sont publiées
+*.pcap
+*.pcapng
+!samples/*.pcap
+!lab/captures/*.pcap
